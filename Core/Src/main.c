@@ -8,7 +8,7 @@
 #define SYSTEM_CLOCK_MHZ 84000000UL 
 #define TIMER_TICK_FREQ 10000UL // 10khz
 #define PWM true
-#define PWM_DC 30UL // Duty Cycle
+#define PWM_DC 3000UL // Duty Cycle
 
 void SystemClock_Config(void);
 
@@ -23,10 +23,8 @@ static void Led_init() {
   // Register AFR[0] (AFRL) controls 0-7 pins. 
   // Each pin is 4 bits i.e. for 5 pin offset = 5 * 4
   // AF1 for TIM2_CH1 — 0001 in binary.
-  // GPIOA->AFR[0] &= ~GPIO_AFRL_AFSEL5_Msk;
-  // GPIOA->AFR[0] |= GPIO_AFRL_AFSEL5_0;
-  GPIOA->AFR[0] &= ~(0xFUL << (5 * 4)); // Сначала очищаем 4 бита (обязательно!)
-  GPIOA->AFR[0] |= (0x1UL << (5 * 4));  // Записываем 0001 (AF1)
+  GPIOA->AFR[0] &= ~GPIO_AFRL_AFSEL5_Msk;
+  GPIOA->AFR[0] |= GPIO_AFRL_AFSEL5_0;
   } else {
     // Set mode output
     GPIOA->MODER &= ~GPIO_MODER_MODER5_Msk;
